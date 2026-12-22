@@ -244,6 +244,24 @@
       "logEarlierWear": "Log a wear on an earlier date"
     },
     "brand": "Brand",
+    "careLabel": {
+      "title": "Care instructions",
+      "upload": "Upload care label",
+      "reading": "Reading label...",
+      "success": "Care instructions saved",
+      "empty": "No care instructions yet. Upload a photo of the care label to read them.",
+      "emptyNoAi": "No care instructions yet.",
+      "errors": {
+        "unreadable": "Couldn't read a care label in that photo. Try a closer, sharper shot of the label.",
+        "aiUnreachable": "Couldn't reach the AI service. Please try again in a moment.",
+        "visionDisabled": "Image analysis is turned off on this server, so care labels can't be read.",
+        "notFound": "This item no longer exists.",
+        "tooLarge": "The photo is larger than {limit} MB. Please use a smaller image.",
+        "tooLargeNoLimit": "The photo is too large for the server to accept.",
+        "rateLimited": "Too many care labels read in a short time. Please wait a minute and try again.",
+        "generic": "Couldn't read the care label. Please try again."
+      }
+    },
     "name": "Name",
     "neverSuggest": {
       "error": "Couldn't update this setting",

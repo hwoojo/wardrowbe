@@ -34,6 +34,7 @@
   "CANNOT_CHANGE_OWN_ROLE": "Vous ne pouvez pas modifier votre propre rôle.",
   "CANNOT_RATE_OWN_OUTFIT": "Vous ne pouvez pas noter votre propre tenue.",
   "CANNOT_REMOVE_SELF": "Vous ne pouvez pas vous retirer de la famille",
+  "CARE_LABEL_UNREADABLE": "Impossible de lire une étiquette d'entretien sur cette photo. Essayez une photo plus proche et plus nette de l'étiquette.",
   "CHANNEL_NOT_FOUND": "Canal de notification introuvable",
   "CONCURRENT_SIGN_IN": "Une autre connexion avec cette adresse e-mail est en cours. Réessayez dans un instant.",
   "DEV_EMAIL_REQUIRED": "Saisissez une adresse e-mail pour vous connecter.",

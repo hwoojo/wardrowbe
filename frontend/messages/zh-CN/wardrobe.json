@@ -244,6 +244,24 @@
       "logEarlierWear": "记录更早日期的穿着"
     },
     "brand": "品牌",
+    "careLabel": {
+      "title": "洗涤说明",
+      "upload": "上传洗标",
+      "reading": "正在读取洗标...",
+      "success": "洗涤说明已保存",
+      "empty": "还没有洗涤说明。上传洗标照片即可读取。",
+      "emptyNoAi": "还没有洗涤说明。",
+      "errors": {
+        "unreadable": "无法从照片中读取洗标。请靠近洗标拍一张更清晰的照片。",
+        "aiUnreachable": "无法连接 AI 服务，请稍后再试。",
+        "visionDisabled": "此服务器已关闭图像分析，无法读取洗标。",
+        "notFound": "该单品已不存在。",
+        "tooLarge": "照片超过 {limit} MB，请使用更小的图片。",
+        "tooLargeNoLimit": "照片太大，服务器无法接收。",
+        "rateLimited": "短时间内请求过多，请等待一分钟后再试。",
+        "generic": "无法读取洗标，请重试。"
+      }
+    },
     "name": "名称",
     "neverSuggest": {
       "error": "无法更新此设置",

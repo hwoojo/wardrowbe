@@ -34,6 +34,7 @@
   "CANNOT_CHANGE_OWN_ROLE": "Non puoi cambiare il tuo ruolo.",
   "CANNOT_RATE_OWN_OUTFIT": "Non puoi valutare il tuo stesso outfit.",
   "CANNOT_REMOVE_SELF": "Non puoi rimuoverti dalla famiglia da qui. Usa invece l'opzione per uscire.",
+  "CARE_LABEL_UNREADABLE": "Impossibile leggere un'etichetta di lavaggio in questa foto. Prova uno scatto più vicino e nitido dell'etichetta.",
   "CHANNEL_NOT_FOUND": "Canale di notifica non trovato",
   "CONCURRENT_SIGN_IN": "Un altro accesso con questo indirizzo e-mail è in corso. Riprova tra poco.",
   "DEV_EMAIL_REQUIRED": "Inserisci un indirizzo e-mail per accedere.",

@@ -1,0 +1,21 @@
+Read the garment care label in this image and list ONLY the care instructions explicitly shown as symbols or printed text, in {language}.
+
+    Check these categories in order and include ONLY what is visibly present on the label:
+    1. Washing (method, water temperature, e.g. hand wash, machine wash gentle, 30°C, do not wash)
+    2. Bleaching (e.g. do not bleach, non-chlorine bleach only)
+    3. Drying and wringing (e.g. do not tumble dry, dry flat in shade, do not wring)
+    4. Ironing (e.g. low heat, do not iron, iron with cloth)
+    5. Dry cleaning (e.g. dry clean only, do not dry clean)
+    6. Printed care warnings (e.g. wash separately, neutral detergent, use laundry bag, do not soak)
+
+    Output rules:
+    - Write short phrases separated by " · " on one line, in {language}.
+    - Do NOT write full sentences, polite advice, explanations, or markdown.
+    - Keep under 220 characters.
+    - Copy numbers and units only if clearly legible; never confuse water temperature (e.g. 30°C) with time.
+    - Ignore fabric composition, size, brand, and country of origin.
+    - NEVER guess or invent rules that are not shown on the label.
+    - If there is no care label or it is unreadable, output ONLY: UNREADABLE
+
+    Example format (English):
+    Hand wash cold (30°C) · Do not bleach · Dry flat in shade · Do not iron · Wash separately

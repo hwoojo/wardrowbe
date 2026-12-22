@@ -30,6 +30,7 @@ import {
   Plus,
   Star,
   ImageIcon,
+  Upload,
   EyeOff,
   CalendarClock,
 } from 'lucide-react';
@@ -71,7 +72,7 @@ import { ApiError } from '@/lib/api';
 import { useDescribeError } from '@/lib/errors';
 import { usePreferences, useSetItemExcluded } from '@/lib/hooks/use-preferences';
 import { invalidatePrimaryImageQueries } from '@/lib/hooks/cache-invalidation';
-import { useUpdateItem, useDeleteItem, useReanalyzeItem, useRotateImage, useRemoveBackground, useRestoreOriginal, useReplaceItemImage, useLogWear, useLogWash, useWashHistory, useItemWearStats, useItemWearHistory, useAddItemImage, useDeleteItemImage, useSetPrimaryImage, tagProcessingLabel } from '@/lib/hooks/use-items';
+import { useUpdateItem, useDeleteItem, useReanalyzeItem, useRotateImage, useRemoveBackground, useRestoreOriginal, useReplaceItemImage, useLogWear, useLogWash, useWashHistory, useItemWearStats, useItemWearHistory, useAddItemImage, useDeleteItemImage, useSetPrimaryImage, tagProcessingLabel, useReadCareLabel, careLabelErrorCode } from '@/lib/hooks/use-items';
 import { CLOTHING_SUBTYPES, Item } from '@/lib/types';
 import {
   useClothingTypes,
@@ -202,6 +203,8 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
   const restoreOriginal = useRestoreOriginal();
   const replaceImage = useReplaceItemImage();
   const replaceImageInputRef = useRef<HTMLInputElement>(null);
+  const readCareLabel = useReadCareLabel();
+  const careLabelInputRef = useRef<HTMLInputElement>(null);
   const { data: features } = useFeatures();
   const aiUiEnabled = useAiUiEnabled();
   const logWear = useLogWear();
@@ -403,6 +406,42 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
     } catch (error) {
       console.error('Failed to replace image:', error);
       toast.error(describeError(error, t('actions.imageReplaceError')));
+    }
+  };
+
+  const careLabelErrorMessage = (error: unknown): string => {
+    switch (careLabelErrorCode(error)) {
+      case 'CARE_LABEL_UNREADABLE':
+        return t('careLabel.errors.unreadable');
+      case 'AI_UNREACHABLE':
+        return t('careLabel.errors.aiUnreachable');
+      case 'AI_VISION_DISABLED':
+        return t('careLabel.errors.visionDisabled');
+    }
+    if (error instanceof ApiError) {
+      if (error.status === 404) return t('careLabel.errors.notFound');
+      if (error.status === 413) {
+        return features?.max_upload_size_mb
+          ? t('careLabel.errors.tooLarge', { limit: features.max_upload_size_mb })
+          : t('careLabel.errors.tooLargeNoLimit');
+      }
+      if (error.status === 429) return t('careLabel.errors.rateLimited');
+    }
+    return t('careLabel.errors.generic');
+  };
+
+  const handleCareLabel = async (file: File) => {
+    const maxMb = features?.max_upload_size_mb;
+    if (maxMb && file.size > maxMb * 1024 * 1024) {
+      toast.error(t('careLabel.errors.tooLarge', { limit: maxMb }));
+      return;
+    }
+    try {
+      await readCareLabel.mutateAsync({ itemId: item.id, file });
+      toast.success(t('careLabel.success'));
+    } catch (error) {
+      console.error('Failed to read care label:', error);
+      toast.error(careLabelErrorMessage(error));
     }
   };
 
@@ -1075,6 +1114,57 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                           ))}
                         </CollapsibleContent>
                       </Collapsible>
+                    )}
+                  </div>
+
+                  {/* Care Label */}
+                  <div className="space-y-2 pt-2 border-t" data-testid="care-label-section">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Tag className="h-4 w-4 text-muted-foreground" />
+                        {t('careLabel.title')}
+                      </div>
+                      {aiUiEnabled && (
+                        <>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-7 text-xs"
+                            onClick={() => careLabelInputRef.current?.click()}
+                            disabled={readCareLabel.isPending}
+                          >
+                            {readCareLabel.isPending ? (
+                              <Loader2 className="h-3 w-3 animate-spin mr-1" />
+                            ) : (
+                              <Upload className="h-3 w-3 mr-1" />
+                            )}
+                            {readCareLabel.isPending ? t('careLabel.reading') : t('careLabel.upload')}
+                          </Button>
+                          <input
+                            ref={careLabelInputRef}
+                            type="file"
+                            accept={ACCEPTED_IMAGE_INPUT}
+                            className="hidden"
+                            data-testid="care-label-input"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                handleCareLabel(file);
+                              }
+                              e.target.value = '';
+                            }}
+                          />
+                        </>
+                      )}
+                    </div>
+                    {tags.care_instructions ? (
+                      <p className="text-sm text-muted-foreground whitespace-pre-line">
+                        {tags.care_instructions}
+                      </p>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">
+                        {aiUiEnabled ? t('careLabel.empty') : t('careLabel.emptyNoAi')}
+                      </p>
                     )}
                   </div>
 

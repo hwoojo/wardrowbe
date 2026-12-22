@@ -244,6 +244,24 @@
       "logEarlierWear": "Tragen an einem früheren Datum erfassen"
     },
     "brand": "Marke",
+    "careLabel": {
+      "title": "Pflegehinweise",
+      "upload": "Pflegeetikett hochladen",
+      "reading": "Etikett wird gelesen...",
+      "success": "Pflegehinweise gespeichert",
+      "empty": "Noch keine Pflegehinweise. Lade ein Foto des Pflegeetiketts hoch, um sie auszulesen.",
+      "emptyNoAi": "Noch keine Pflegehinweise.",
+      "errors": {
+        "unreadable": "Auf diesem Foto konnte kein Pflegeetikett gelesen werden. Versuche eine nähere, schärfere Aufnahme des Etiketts.",
+        "aiUnreachable": "Der KI-Dienst ist nicht erreichbar. Bitte versuche es gleich noch einmal.",
+        "visionDisabled": "Die Bildanalyse ist auf diesem Server deaktiviert, daher können keine Pflegeetiketten gelesen werden.",
+        "notFound": "Dieses Teil existiert nicht mehr.",
+        "tooLarge": "Das Foto ist größer als {limit} MB. Bitte verwende ein kleineres Bild.",
+        "tooLargeNoLimit": "Das Foto ist zu groß für den Server.",
+        "rateLimited": "Zu viele Anfragen in kurzer Zeit. Bitte warte eine Minute und versuche es erneut.",
+        "generic": "Das Pflegeetikett konnte nicht gelesen werden. Bitte versuche es erneut."
+      }
+    },
     "name": "Name",
     "neverSuggest": {
       "error": "Einstellung konnte nicht aktualisiert werden",

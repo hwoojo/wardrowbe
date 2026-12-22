@@ -34,6 +34,7 @@
   "CANNOT_CHANGE_OWN_ROLE": "You can't change your own role.",
   "CANNOT_RATE_OWN_OUTFIT": "You can't rate your own outfit.",
   "CANNOT_REMOVE_SELF": "You cannot remove yourself from the family",
+  "CARE_LABEL_UNREADABLE": "Couldn't read a care label in that photo. Try a closer, sharper shot of the label.",
   "CHANNEL_NOT_FOUND": "Notification channel not found",
   "CONCURRENT_SIGN_IN": "Another sign-in with this email address is in progress. Please try again in a moment.",
   "DEV_EMAIL_REQUIRED": "Enter an email address to sign in.",

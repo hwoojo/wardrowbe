@@ -244,6 +244,24 @@
       "logEarlierWear": "Enregistrer un port à une date antérieure"
     },
     "brand": "Marque",
+    "careLabel": {
+      "title": "Conseils d'entretien",
+      "upload": "Importer l'étiquette d'entretien",
+      "reading": "Lecture de l'étiquette...",
+      "success": "Conseils d'entretien enregistrés",
+      "empty": "Aucun conseil d'entretien pour l'instant. Importez une photo de l'étiquette d'entretien pour les lire.",
+      "emptyNoAi": "Aucun conseil d'entretien pour l'instant.",
+      "errors": {
+        "unreadable": "Impossible de lire une étiquette d'entretien sur cette photo. Essayez une photo plus proche et plus nette de l'étiquette.",
+        "aiUnreachable": "Impossible de joindre le service d'IA. Réessayez dans un instant.",
+        "visionDisabled": "L'analyse d'image est désactivée sur ce serveur, les étiquettes d'entretien ne peuvent donc pas être lues.",
+        "notFound": "Cet article n'existe plus.",
+        "tooLarge": "La photo dépasse {limit} Mo. Utilisez une image plus petite.",
+        "tooLargeNoLimit": "La photo est trop volumineuse pour le serveur.",
+        "rateLimited": "Trop de demandes en peu de temps. Patientez une minute puis réessayez.",
+        "generic": "Impossible de lire l'étiquette d'entretien. Veuillez réessayer."
+      }
+    },
     "name": "Nom",
     "neverSuggest": {
       "error": "Impossible de mettre à jour ce réglage",

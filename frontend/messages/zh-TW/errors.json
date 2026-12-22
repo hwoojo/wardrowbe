@@ -34,6 +34,7 @@
   "CANNOT_CHANGE_OWN_ROLE": "你無法變更自己的角色。",
   "CANNOT_RATE_OWN_OUTFIT": "你無法為自己的穿搭評分。",
   "CANNOT_REMOVE_SELF": "你無法將自己從家庭中移除",
+  "CARE_LABEL_UNREADABLE": "無法從照片中讀取洗標。請靠近洗標拍一張更清晰的照片。",
   "CHANNEL_NOT_FOUND": "找不到通知頻道",
   "CONCURRENT_SIGN_IN": "正在使用此電子郵件地址進行另一次登入，請稍後再試。",
   "DEV_EMAIL_REQUIRED": "請輸入電子郵件地址以登入。",
