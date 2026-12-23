@@ -688,7 +688,9 @@ class AIService:
             raise error or AIUnusableResponseError("AI returned nothing usable")
         return parse_detection(content)
 
-    async def read_care_label(self, image_path: str | Path | io.BytesIO, locale: str | None) -> str | None:
+    async def read_care_label(
+        self, image_path: str | Path | io.BytesIO, locale: str | None
+    ) -> str | None:
         """Ask the vision model read care label and consider how to care that garment
         Returns None when the label is missing or unreadable
         """
