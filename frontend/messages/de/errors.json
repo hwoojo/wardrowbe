@@ -34,6 +34,7 @@
   "CANNOT_CHANGE_OWN_ROLE": "Du kannst deine eigene Rolle nicht ändern.",
   "CANNOT_RATE_OWN_OUTFIT": "Du kannst dein eigenes Outfit nicht bewerten.",
   "CANNOT_REMOVE_SELF": "Du kannst dich nicht selbst aus der Familie entfernen",
+  "CARE_LABEL_UNREADABLE": "Auf diesem Foto konnte kein Pflegeetikett gelesen werden. Versuche eine nähere, schärfere Aufnahme des Etiketts.",
   "CHANNEL_NOT_FOUND": "Benachrichtigungskanal nicht gefunden",
   "CONCURRENT_SIGN_IN": "Eine andere Anmeldung mit dieser E-Mail-Adresse läuft gerade. Bitte versuche es gleich noch einmal.",
   "DEV_EMAIL_REQUIRED": "Gib zum Anmelden eine E-Mail-Adresse ein.",

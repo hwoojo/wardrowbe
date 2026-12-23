@@ -244,6 +244,24 @@
       "logEarlierWear": "Registra un utilizzo in una data precedente"
     },
     "brand": "Marca",
+    "careLabel": {
+      "title": "Istruzioni di lavaggio",
+      "upload": "Carica etichetta di lavaggio",
+      "reading": "Lettura dell'etichetta...",
+      "success": "Istruzioni di lavaggio salvate",
+      "empty": "Ancora nessuna istruzione di lavaggio. Carica una foto dell'etichetta per leggerle.",
+      "emptyNoAi": "Ancora nessuna istruzione di lavaggio.",
+      "errors": {
+        "unreadable": "Impossibile leggere un'etichetta di lavaggio in questa foto. Prova uno scatto più vicino e nitido dell'etichetta.",
+        "aiUnreachable": "Impossibile raggiungere il servizio di IA. Riprova tra poco.",
+        "visionDisabled": "L'analisi delle immagini è disattivata su questo server, quindi le etichette di lavaggio non possono essere lette.",
+        "notFound": "Questo capo non esiste più.",
+        "tooLarge": "La foto supera {limit} MB. Usa un'immagine più piccola.",
+        "tooLargeNoLimit": "La foto è troppo grande per il server.",
+        "rateLimited": "Troppe richieste in poco tempo. Attendi un minuto e riprova.",
+        "generic": "Impossibile leggere l'etichetta di lavaggio. Riprova."
+      }
+    },
     "name": "Nome",
     "neverSuggest": {
       "error": "Impossibile aggiornare questa impostazione",

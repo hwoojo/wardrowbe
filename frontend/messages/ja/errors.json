@@ -34,6 +34,7 @@
   "CANNOT_CHANGE_OWN_ROLE": "自分の役割は変更できません。",
   "CANNOT_RATE_OWN_OUTFIT": "自分のコーデは評価できません。",
   "CANNOT_REMOVE_SELF": "自分自身をファミリーから削除することはできません",
+  "CARE_LABEL_UNREADABLE": "写真から洗濯表示を読み取れませんでした。表示に近づいて、はっきり撮影してください。",
   "CHANNEL_NOT_FOUND": "通知チャンネルが見つかりません",
   "CONCURRENT_SIGN_IN": "このメールアドレスで別のサインインが進行中です。しばらくしてからもう一度お試しください。",
   "DEV_EMAIL_REQUIRED": "サインインするにはメールアドレスを入力してください。",
