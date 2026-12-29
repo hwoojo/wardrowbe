@@ -34,6 +34,38 @@ jobs:
     with:
       version: ${{ needs.release-please.outputs.release_created == 'true' && needs.release-please.outputs.version || '' }}
 
+  deploy:
+    needs: [release-please, publish-images]
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-kr-wardrowbe
+      cancel-in-progress: false
+    permissions:
+      id-token: write
+    env:
+      VERSION: ${{ needs.release-please.outputs.version }}
+    steps:
+      - name: Validate release version
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a stable release version (X.Y.Z)"
+            exit 1
+          fi
+
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        with:
+          oauth-client-id: ${{ vars.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ vars.TS_AUDIENCE }}
+          tags: tag:ci
+
+      - name: Deploy release to EC2
+        run: |
+          tailscale ssh ubuntu@kr-wardrowbe \
+            "cd /home/ubuntu/wardrowbe && bash deploy.sh '$VERSION'"
+
   release-notify:
     needs: [release-please, publish-images]
     if: needs.release-please.outputs.release_created == 'true'
