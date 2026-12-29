@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.16.0](https://github.com/hwoojo/wardrowbe/compare/wardrowbe-v1.15.0...wardrowbe-v1.16.0) (2026-12-28)
+
+
+### ✨ Features
+
+* add a script and change compose.yml for deployment ([#4](https://github.com/hwoojo/wardrowbe/issues/4)) ([0224937](https://github.com/hwoojo/wardrowbe/commit/022493791f43866cff002ec83668af8ed2e62d8d))
+* add AI care label recognition ([df32200](https://github.com/hwoojo/wardrowbe/commit/df322005cfc51f4ed9f81c1d6f6b4c6b033d2c51))
+* add laundry label detection ([3528acc](https://github.com/hwoojo/wardrowbe/commit/3528acc30a115f3beca29f6cc3edca71cbf7cc74))
+
+
+### 👷 CI/CD
+
+* add manual Tailscale SSH smoke test ([#3](https://github.com/hwoojo/wardrowbe/issues/3)) ([fe8709e](https://github.com/hwoojo/wardrowbe/commit/fe8709eabc4abcc64a5a21bdb9bb66a89054b027))
+* set release-please bootstrap SHA for fork ([7ae0e30](https://github.com/hwoojo/wardrowbe/commit/7ae0e306354348085bfa6031ff3ce779ab299df4))
+
+
+### 💄 Styling
+
+* format read_care_label function ([f9f96f6](https://github.com/hwoojo/wardrowbe/commit/f9f96f69740e054e048f5d6f0aa619cc039d81aa))
+
 ## [1.15.0](https://github.com/Anyesh/wardrowbe/compare/wardrowbe-v1.14.0...wardrowbe-v1.15.0) (2026-12-12)
 
 
